@@ -1,0 +1,1037 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@/lib/config";
+import {
+  SKILLS_DATA,
+  PROJECTS_DATA,
+  TIMELINE_DATA,
+  PROJECT_FILTERS,
+} from "@/lib/portfolio";
+
+const defaultSkill = SKILLS_DATA[0]?.items[0];
+---
+
+<BaseLayout
+  title="Nhân. — Chu Thành Nhân | Game Developer & Software Engineer"
+  description="Portfolio of Chu Thành Nhân (imnahn) — Computer Engineering graduate from UIT specializing in Unity 3D, C#, Python, C/C++, Linux CLI tools, and editorial web engineering."
+  canonicalPath="/"
+  activeNav="home"
+>
+  <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-8 space-y-16 sm:space-y-20">
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
+    >
+      <div class="lg:col-span-7 space-y-6">
+        <p
+          class="font-mono-meta text-xs uppercase tracking-wider text-[var(--text-muted)]"
+          data-i18n-en="Game Developer · Manufacturing Engineer · UI/UX Designer"
+          data-i18n-vi="Game Developer · Kỹ sư Sản xuất · Thiết kế UI/UX"
+        >
+          Game Developer · Manufacturing Engineer · UI/UX Designer
+        </p>
+
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] text-[var(--text-primary)]">
+          Chu Thành Nhân
+        </h1>
+
+        <p
+          class="text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed"
+          data-i18n-en="Computer Engineering graduate from UIT (VNU-HCMC). I build Unity 3D simulations, fast Linux CLI tools, PyQt6 desktop software, and calm, readable web experiences."
+          data-i18n-vi="Kỹ sư Kỹ thuật Máy tính tốt nghiệp ĐH CNTT (ĐHQG-HCM). Mình phát triển mô phỏng Unity 3D, công cụ dòng lệnh Linux tốc độ cao, ứng dụng PyQt6 và các trang web tối giản, dễ đọc."
+        >
+          Computer Engineering graduate from UIT (VNU-HCMC). I build Unity 3D
+          simulations, fast Linux CLI tools, PyQt6 desktop software, and calm,
+          readable web experiences.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="#projects"
+            class="btn-primary"
+            data-i18n-en="Explore Work"
+            data-i18n-vi="Xem Dự Án"
+          >
+            Explore Work
+          </a>
+          <a
+            href="#contact"
+            class="btn-secondary"
+            data-i18n-en="Get in Touch"
+            data-i18n-vi="Liên Hệ"
+          >
+            Get in Touch
+          </a>
+          <a
+            href={SITE_CONFIG.mainSiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+            data-i18n-en="Read Blog ↗"
+            data-i18n-vi="Đọc Blog ↗"
+          >
+            Read Blog ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <figure class="space-y-3">
+          <img
+            src={SITE_CONFIG.portrait.src}
+            alt={SITE_CONFIG.portrait.alt}
+            width={SITE_CONFIG.portrait.width}
+            height={SITE_CONFIG.portrait.height}
+            loading="eager"
+            decoding="async"
+            class="w-full max-w-md lg:max-w-none mx-auto aspect-[16/15] object-cover rounded-xl border border-[var(--border-hairline)] shadow-[var(--shadow-subtle)]"
+          />
+          <figcaption
+            class="font-mono-meta text-xs text-[var(--text-muted)] text-center lg:text-left"
+            data-i18n-en="Tran Bien, Dong Nai · Photography, gamer."
+            data-i18n-vi="Trấn Biên, Đồng Nai · Nhiếp ảnh, chơi game."
+          >
+            Tran Bien, Dong Nai · Photography, gamer.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section
+      id="about"
+      class="pt-12 border-t border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
+    >
+      <div class="lg:col-span-4 space-y-4">
+        <p
+          class="font-mono-meta text-xs uppercase tracking-wider text-[var(--text-muted)]"
+          data-i18n-en="01 / Profile"
+          data-i18n-vi="01 / Hồ sơ"
+        >
+          01 / Profile
+        </p>
+        <h2
+          class="font-editorial text-2xl sm:text-3xl font-bold"
+          data-i18n-en="About Me"
+          data-i18n-vi="Về Bản Thân"
+        >
+          About Me
+        </h2>
+
+        <dl class="pt-2 divide-y divide-[var(--border-hairline)] text-sm">
+          <div class="py-2.5 flex justify-between gap-4">
+            <dt
+              class="font-mono-meta text-xs text-[var(--text-muted)]"
+              data-i18n-en="Education"
+              data-i18n-vi="Học vấn"
+            >
+              Education
+            </dt>
+            <dd class="text-[var(--text-primary)] text-right">
+              B.Eng. Computer Engineering, UIT
+            </dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-4">
+            <dt
+              class="font-mono-meta text-xs text-[var(--text-muted)]"
+              data-i18n-en="Current"
+              data-i18n-vi="Hiện tại"
+            >
+              Current
+            </dt>
+            <dd class="text-[var(--text-primary)] text-right"></dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-4">
+            <dt
+              class="font-mono-meta text-xs text-[var(--text-muted)]"
+              data-i18n-en="Location"
+              data-i18n-vi="Địa điểm"
+            >
+              Location
+            </dt>
+            <dd
+              class="text-[var(--text-primary)] text-right"
+              data-i18n-en={SITE_CONFIG.location.en}
+              data-i18n-vi={SITE_CONFIG.location.vi}
+            >
+              {SITE_CONFIG.location.en}
+            </dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-4">
+            <dt
+              class="font-mono-meta text-xs text-[var(--text-muted)]"
+              data-i18n-en="Daily OS"
+              data-i18n-vi="Hệ điều hành"
+            >
+              Daily OS
+            </dt>
+            <dd class="text-[var(--text-primary)] text-right">
+              Fedora Linux & Windows
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-8 space-y-5 text-base text-[var(--text-secondary)] max-w-3xl">
+        <p
+          data-i18n-en="I hold a Bachelor’s degree in Computer Engineering from the University of Information Technology (VNU-HCMC). Alongside strong engineering fundamentals, I am well-versed in productivity and documentation workflows across Microsoft Office."
+          data-i18n-vi="Mình tốt nghiệp ngành Kỹ thuật Máy tính tại Trường Đại học Công nghệ Thông tin (ĐHQG-HCM). Bên cạnh nền tảng kỹ thuật vững chắc, mình sử dụng thành thạo bộ công cụ văn phòng và tài liệu kỹ thuật Microsoft Office."
+        >
+          I hold a Bachelor’s degree in Computer Engineering from the University
+          of Information Technology (VNU-HCMC). Alongside strong engineering
+          fundamentals, I am well-versed in productivity and documentation
+          workflows across Microsoft Office.
+        </p>
+
+        <p
+          data-i18n-en="On the creative side, I work fluently with Photoshop, Illustrator, Blender, Premiere, and CapCut. On the engineering side, I build software with C/C++, C#, Python, and TypeScript/JavaScript across modern web and desktop stacks. I work comfortably on both Windows and Linux—with Fedora as my daily driver—and specialize in game development with Unity alongside familiarity with Unreal Engine."
+          data-i18n-vi="Ở mảng sáng tạo, mình làm việc linh hoạt với Photoshop, Illustrator, Blender, Premiere và CapCut. Ở mảng kỹ thuật phần mềm, mình phát triển bằng C/C++, C#, Python và TypeScript/JavaScript trên cả nền tảng Web hiện đại lẫn Desktop. Mình làm việc thuần thục trên cả Windows và Linux (sử dụng Fedora hàng ngày), đồng thời đặc biệt đam mê phát triển game với Unity và có nền tảng làm quen với Unreal Engine."
+        >
+          On the creative side, I work fluently with Photoshop, Illustrator,
+          Blender, Premiere, and CapCut. On the engineering side, I build
+          software with C/C++, C#, Python, and TypeScript/JavaScript across
+          modern web and desktop stacks. I work comfortably on both Windows and
+          Linux—with Fedora as my daily driver—and specialize in game
+          development with Unity alongside familiarity with Unreal Engine.
+        </p>
+
+        <p
+          data-i18n-en="Beyond code, I enjoy photography and playing the acoustic guitar. You can read my essays and photo notes on imnahn.io.vn or request a copy of my latest CV below."
+          data-i18n-vi="Ngoài công nghệ, mình yêu thích nhiếp ảnh và chơi đàn guitar acoustic. Bạn có thể ghé đọc bài viết cùng thư viện ảnh tại imnahn.io.vn hoặc tải CV của mình ở bên dưới."
+        >
+          Beyond code, I enjoy photography and playing the acoustic guitar. You
+          can read my essays and photo notes on imnahn.io.vn or request a copy
+          of my latest CV below.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            type="button"
+            id="download-cv-btn"
+            class="btn-primary"
+            data-i18n-en="Download CV"
+            data-i18n-vi="Tải CV"
+          >
+            Download CV
+          </button>
+          <a
+            href={`${SITE_CONFIG.mainSiteUrl}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+            data-i18n-en="Visit imnahn.io.vn ↗"
+            data-i18n-vi="Ghé thăm imnahn.io.vn ↗"
+          >
+            Visit imnahn.io.vn ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section
+      id="skills"
+      class="pt-12 border-t border-[var(--border-hairline)] space-y-8"
+    >
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p
+            class="font-mono-meta text-xs uppercase tracking-wider text-[var(--text-muted)]"
+            data-i18n-en="02 / Capabilities"
+            data-i18n-vi="02 / Năng lực"
+          >
+            02 / Capabilities
+          </p>
+          <h2
+            class="font-editorial text-2xl sm:text-3xl font-bold"
+            data-i18n-en="Skills & Stack"
+            data-i18n-vi="Kỹ Năng & Công Nghệ"
+          >
+            Skills & Stack
+          </h2>
+        </div>
+        <p
+          class="text-sm text-[var(--text-muted)] max-w-md"
+          data-i18n-en="Select any capability to see what I build with it and where it has been applied."
+          data-i18n-vi="Chọn bất kỳ kỹ năng nào để xem những gì mình có thể làm và dự án đã áp dụng."
+        >
+          Select any capability to see what I build with it and where it has
+          been applied.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+          {SKILLS_DATA.map((group) => (
+            <div class="space-y-3">
+              <h3
+                class="font-editorial text-xl font-bold pb-2 border-b border-[var(--border-hairline)]"
+                data-i18n-en={group.title.en}
+                data-i18n-vi={group.title.vi}
+              >
+                {group.title.en}
+              </h3>
+              <ul class="divide-y divide-[var(--border-hairline)]">
+                {group.items.map((skill) => (
+                  <li>
+                    <button
+                      type="button"
+                      data-skill-btn
+                      data-skill-id={skill.id}
+                      data-name-en={skill.name.en}
+                      data-name-vi={skill.name.vi}
+                      data-exp-en={skill.experience.en}
+                      data-exp-vi={skill.experience.vi}
+                      data-proj-en={skill.projects.en}
+                      data-proj-vi={skill.projects.vi}
+                      data-details-en={skill.details.en}
+                      data-details-vi={skill.details.vi}
+                      class:list={[
+                        "w-full py-2.5 px-2 -mx-2 rounded-md flex items-center justify-between gap-3 text-left text-sm cursor-pointer hover:bg-[var(--bg-subtle)]",
+                        skill.id === defaultSkill?.id
+                          ? "bg-[var(--bg-subtle)] text-[var(--accent)] font-semibold"
+                          : "text-[var(--text-primary)]",
+                      ]}
+                    >
+                      <span
+                        data-i18n-en={skill.name.en}
+                        data-i18n-vi={skill.name.vi}
+                      >
+                        {skill.name.en}
+                      </span>
+                      <span
+                        class="font-mono-meta text-xs text-[var(--text-muted)] shrink-0"
+                        aria-hidden="true"
+                      >
+                        →
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <aside
+          class="lg:col-span-4 surface-panel space-y-4 lg:sticky lg:top-24"
+          aria-live="polite"
+        >
+          <div>
+            <p
+              class="font-mono-meta text-xs text-[var(--text-muted)] uppercase tracking-wider"
+              data-i18n-en="What I can do"
+              data-i18n-vi="Khả năng thực hiện"
+            >
+              What I can do
+            </p>
+            <h3
+              id="skill-detail-name"
+              class="font-editorial text-xl font-bold mt-1"
+            >
+              {defaultSkill?.name.en}
+            </h3>
+          </div>
+
+          <p
+            id="skill-detail-desc"
+            class="text-sm text-[var(--text-secondary)]"
+          >
+            {defaultSkill?.details.en}
+          </p>
+
+          <dl class="pt-3 border-t border-[var(--border-hairline)] space-y-2.5 text-sm">
+            <div>
+              <dt
+                class="font-mono-meta text-xs text-[var(--text-muted)]"
+                data-i18n-en="Experience"
+                data-i18n-vi="Kinh nghiệm"
+              >
+                Experience
+              </dt>
+              <dd
+                id="skill-detail-exp"
+                class="text-[var(--text-primary)] mt-0.5"
+              >
+                {defaultSkill?.experience.en}
+              </dd>
+            </div>
+            <div>
+              <dt
+                class="font-mono-meta text-xs text-[var(--text-muted)]"
+                data-i18n-en="Applied In"
+                data-i18n-vi="Ứng dụng thực tế"
+              >
+                Applied In
+              </dt>
+              <dd
+                id="skill-detail-proj"
+                class="text-[var(--text-primary)] mt-0.5"
+              >
+                {defaultSkill?.projects.en}
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section
+      id="projects"
+      class="pt-12 border-t border-[var(--border-hairline)] space-y-8"
+    >
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p
+            class="font-mono-meta text-xs uppercase tracking-wider text-[var(--text-muted)]"
+            data-i18n-en="03 / Selected Work"
+            data-i18n-vi="03 / Dự án tiêu biểu"
+          >
+            03 / Selected Work
+          </p>
+          <h2
+            class="font-editorial text-2xl sm:text-3xl font-bold"
+            data-i18n-en="Featured Projects"
+            data-i18n-vi="Dự Án Tiêu Biểu"
+          >
+            Featured Projects
+          </h2>
+        </div>
+
+        <div
+          class="flex flex-wrap items-center gap-2"
+          role="toolbar"
+          aria-label="Filter projects by category"
+        >
+          {PROJECT_FILTERS.map((filter, idx) => (
+            <button
+              type="button"
+              data-project-filter={filter.key}
+              data-i18n-en={filter.label.en}
+              data-i18n-vi={filter.label.vi}
+              aria-pressed={idx === 0 ? "true" : "false"}
+              class:list={[
+                "px-3 py-1.5 rounded-md border font-mono-meta text-xs cursor-pointer",
+                idx === 0
+                  ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)] font-semibold"
+                  : "bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]",
+              ]}
+            >
+              {filter.label.en}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div
+        id="projects-grid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
+      >
+        {PROJECTS_DATA.map((project) => (
+          <article
+            data-project-card
+            data-group={project.filterGroup}
+            class="flex flex-col space-y-4 group"
+          >
+            <a
+              href={`/projects/${project.slug}/`}
+              class="block overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+            >
+              <img
+                src={project.thumbnail.src}
+                alt={project.en.title}
+                width={project.thumbnail.width}
+                height={project.thumbnail.height}
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-[16/10] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </a>
+
+            <div class="flex-1 flex flex-col space-y-2.5">
+              <div class="flex items-center justify-between gap-2 font-mono-meta text-xs text-[var(--text-muted)]">
+                <span
+                  data-i18n-en={project.en.category}
+                  data-i18n-vi={project.vi.category}
+                >
+                  {project.en.category}
+                </span>
+                <span
+                  data-i18n-en={project.en.completionDate}
+                  data-i18n-vi={project.vi.completionDate}
+                >
+                  {project.en.completionDate}
+                </span>
+              </div>
+
+              <h3 class="font-editorial text-xl font-bold leading-snug">
+                <a
+                  href={`/projects/${project.slug}/`}
+                  class="hover:text-[var(--accent)]"
+                  data-i18n-en={project.en.title}
+                  data-i18n-vi={project.vi.title}
+                >
+                  {project.en.title}
+                </a>
+              </h3>
+
+              <p
+                class="text-sm text-[var(--text-secondary)] flex-1"
+                data-i18n-en={project.en.summary}
+                data-i18n-vi={project.vi.summary}
+              >
+                {project.en.summary}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                {project.technologies.slice(0, 4).map((tech) => (
+                  <span class="tag-chip">{tech}</span>
+                ))}
+              </div>
+
+              <div class="flex items-center gap-4 pt-2 border-t border-[var(--border-hairline)] text-sm">
+                <a
+                  href={`/projects/${project.slug}/`}
+                  class="font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
+                  data-i18n-en="Read case study →"
+                  data-i18n-vi="Xem chi tiết →"
+                >
+                  Read case study →
+                </a>
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  data-i18n-en="Source / Live ↗"
+                  data-i18n-vi="Mã nguồn ↗"
+                >
+                  Source / Live ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section
+      id="journey"
+      class="pt-12 border-t border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
+    >
+      <div class="lg:col-span-4 space-y-2">
+        <p
+          class="font-mono-meta text-xs uppercase tracking-wider text-[var(--text-muted)]"
+          data-i18n-en="04 / Background"
+          data-i18n-vi="04 / Quá trình"
+        >
+          04 / Background
+        </p>
+        <h2
+          class="font-editorial text-2xl sm:text-3xl font-bold"
+          data-i18n-en="Education & Experience"
+          data-i18n-vi="Học Vấn & Kinh Nghiệm"
+        >
+          Education & Experience
+        </h2>
+      </div>
+
+      <div class="lg:col-span-8 divide-y divide-[var(--border-hairline)]">
+        {TIMELINE_DATA.map((item) => (
+          <div class="py-6 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+            <div class="sm:col-span-4 space-y-2">
+              <p
+                class="font-mono-meta text-xs text-[var(--text-muted)]"
+                data-i18n-en={item.date.en}
+                data-i18n-vi={item.date.vi}
+              >
+                {item.date.en}
+              </p>
+              <span
+                class="tag-chip"
+                data-i18n-en={
+                  item.type === "education" ? "Education" : "Experience"
+                }
+                data-i18n-vi={
+                  item.type === "education" ? "Học vấn" : "Kinh nghiệm"
+                }
+              >
+                {item.type === "education" ? "Education" : "Experience"}
+              </span>
+            </div>
+
+            <div class="sm:col-span-8 space-y-1.5">
+              <h3
+                class="font-editorial text-xl font-bold"
+                data-i18n-en={item.title.en}
+                data-i18n-vi={item.title.vi}
+              >
+                {item.title.en}
+              </h3>
+              <p
+                class="text-sm font-medium text-[var(--accent)]"
+                data-i18n-en={item.organization.en}
+                data-i18n-vi={item.organization.vi}
+              >
+                {item.organization.en}
+              </p>
+              <p
+                class="text-sm text-[var(--text-secondary)] pt-1"
+                data-i18n-en={item.description.en}
+                data-i18n-vi={item.description.vi}
+              >
+                {item.description.en}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section
+      id="contact"
+      class="pt-12 border-t border-[var(--border-hairline)] space-y-8"
+    >
+      <div class="space-y-2">
+        <p
+          class="font-mono-meta text-xs uppercase tracking-wider text-[var(--text-muted)]"
+          data-i18n-en="05 / Contact"
+          data-i18n-vi="05 / Liên hệ"
+        >
+          05 / Contact
+        </p>
+        <h2
+          class="font-editorial text-2xl sm:text-3xl font-bold"
+          data-i18n-en="Get in Touch"
+          data-i18n-vi="Kết Nối & Liên Hệ"
+        >
+          Get in Touch
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left column: Direct channels & socials -->
+        <div class="lg:col-span-5 space-y-8">
+          <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <p class="font-mono-meta text-xs text-[var(--text-muted)]">
+                  Email
+                </p>
+                <span class="text-sm font-medium text-[var(--text-primary)] break-all select-all">
+                  {SITE_CONFIG.email}
+                </span>
+              </div>
+              <button
+                type="button"
+                data-copy-value={SITE_CONFIG.email}
+                data-copy-msg-en="Email copied to clipboard."
+                data-copy-msg-vi="Đã sao chép địa chỉ Email."
+                class="btn-secondary text-xs py-1.5 px-3 shrink-0"
+                data-i18n-en="Copy"
+                data-i18n-vi="Sao chép"
+              >
+                Copy
+              </button>
+            </div>
+
+            {SITE_CONFIG.phones.map((phone, idx) => (
+              <div class="py-4 flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                  <p
+                    class="font-mono-meta text-xs text-[var(--text-muted)]"
+                    data-i18n-en={
+                      idx === 0 ? "Phone (Primary)" : "Phone (Secondary)"
+                    }
+                    data-i18n-vi={
+                      idx === 0 ? "Điện thoại (Chính)" : "Điện thoại (Phụ)"
+                    }
+                  >
+                    {idx === 0 ? "Phone (Primary)" : "Phone (Secondary)"}
+                  </p>
+                  <span class="text-sm font-medium text-[var(--text-primary)] select-all">
+                    {phone.display}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  data-copy-value={phone.raw}
+                  data-copy-msg-en={`Phone ${phone.display} copied to clipboard.`}
+                  data-copy-msg-vi={`Đã sao chép số ${phone.display}.`}
+                  class="btn-secondary text-xs py-1.5 px-3 shrink-0"
+                  data-i18n-en="Copy"
+                  data-i18n-vi="Sao chép"
+                >
+                  Copy
+                </button>
+              </div>
+            ))}
+
+            <div class="py-4">
+              <p
+                class="font-mono-meta text-xs text-[var(--text-muted)]"
+                data-i18n-en="Location"
+                data-i18n-vi="Địa điểm"
+              >
+                Location
+              </p>
+              <p
+                class="text-sm font-medium text-[var(--text-primary)]"
+                data-i18n-en={SITE_CONFIG.location.en}
+                data-i18n-vi={SITE_CONFIG.location.vi}
+              >
+                {SITE_CONFIG.location.en}
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3
+              class="font-editorial text-xl font-bold"
+              data-i18n-en="Elsewhere"
+              data-i18n-vi="Mạng xã hội"
+            >
+              Elsewhere
+            </h3>
+            <ul class="divide-y divide-[var(--border-hairline)]">
+              {SITE_CONFIG.socials.map((social) => (
+                <li>
+                  <a
+                    href={social.url}
+                    target={social.id === "email" ? undefined : "_blank"}
+                    rel={
+                      social.id === "email" ? undefined : "noopener noreferrer"
+                    }
+                    class="py-2.5 flex items-center justify-between gap-4 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  >
+                    <span class="font-medium text-[var(--text-primary)]">
+                      {social.label}
+                    </span>
+                    <span class="font-mono-meta text-xs text-[var(--text-muted)]">
+                      {social.handle} ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right column: Message composer & featured build -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="surface-panel space-y-4">
+            <h3
+              class="font-editorial text-xl font-bold"
+              data-i18n-en="Send a Quick Message"
+              data-i18n-vi="Gửi Tin Nhắn Nhanh"
+            >
+              Send a Quick Message
+            </h3>
+            <form id="quick-message-form" class="space-y-3.5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    for="sender-name"
+                    class="block font-mono-meta text-xs text-[var(--text-muted)] mb-1.5"
+                    data-i18n-en="Your Name"
+                    data-i18n-vi="Tên của bạn"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="sender-name"
+                    type="text"
+                    name="senderName"
+                    required
+                    autocomplete="name"
+                    class="field-input"
+                    placeholder="Alex Nguyen"
+                    data-placeholder-en="Your name"
+                    data-placeholder-vi="Tên của bạn"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="sender-subject"
+                    class="block font-mono-meta text-xs text-[var(--text-muted)] mb-1.5"
+                    data-i18n-en="Subject"
+                    data-i18n-vi="Chủ đề"
+                  >
+                    Subject
+                  </label>
+                  <input
+                    id="sender-subject"
+                    type="text"
+                    name="subject"
+                    class="field-input"
+                    placeholder="Collaboration / Opportunity"
+                    data-placeholder-en="Collaboration / Opportunity"
+                    data-placeholder-vi="Hợp tác / Cơ hội công việc"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="sender-message"
+                  class="block font-mono-meta text-xs text-[var(--text-muted)] mb-1.5"
+                  data-i18n-en="Message"
+                  data-i18n-vi="Nội dung"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="4"
+                  required
+                  class="field-input resize-y"
+                  placeholder="Write your message..."
+                  data-placeholder-en="Write your message..."
+                  data-placeholder-vi="Nhập nội dung tin nhắn..."
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="btn-primary"
+                data-i18n-en="Compose Email"
+                data-i18n-vi="Soạn Email"
+              >
+                Compose Email
+              </button>
+            </form>
+          </div>
+
+          <div class="surface-panel space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3
+                class="font-editorial text-xl font-bold"
+                data-i18n-en="Featured Build — Remake Git Fourchette"
+                data-i18n-vi="Phần mềm nổi bật — Remake Git Fourchette"
+              >
+                Featured Build — Remake Git Fourchette
+              </h3>
+              <span class="tag-chip">Linux Release</span>
+            </div>
+            <p
+              class="text-sm text-[var(--text-secondary)]"
+              data-i18n-en="Try my enhanced remake of Git Fourchette. Currently released for Linux; Windows and macOS builds are planned."
+              data-i18n-vi="Trải nghiệm bản nâng cấp Git Fourchette do mình phát triển lại. Hiện đã phát hành cho Linux; bản Windows và macOS đang được hoàn thiện."
+            >
+              Try my enhanced remake of Git Fourchette. Currently released for
+              Linux; Windows and macOS builds are planned.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              {SITE_CONFIG.downloads.map((dl) =>
+                dl.available ? (
+                  <a
+                    href={dl.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary text-xs"
+                  >
+                    Download for {dl.os} ↗
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    data-soon-os={dl.os}
+                    class="btn-secondary text-xs text-[var(--text-muted)]"
+                  >
+                    {dl.os} (Soon)
+                  </button>
+                ),
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { showToast } from "@/lib/toast";
+    import { SITE_CONFIG } from "@/lib/config";
+
+    const getLang = () =>
+      document.documentElement.getAttribute("lang") === "vi" ? "vi" : "en";
+
+    // Interactive skill inspector
+    const skillButtons =
+      document.querySelectorAll<HTMLButtonElement>("[data-skill-btn]");
+    const detailName = document.getElementById("skill-detail-name");
+    const detailDesc = document.getElementById("skill-detail-desc");
+    const detailExp = document.getElementById("skill-detail-exp");
+    const detailProj = document.getElementById("skill-detail-proj");
+
+    let activeSkillBtn: HTMLButtonElement | null = skillButtons[0] ?? null;
+
+    function renderSkillPanel(btn: HTMLButtonElement | null) {
+      if (!btn) return;
+      const lang = getLang();
+
+      if (detailName)
+        detailName.textContent =
+          (lang === "vi" ? btn.dataset.nameVi : btn.dataset.nameEn) ?? "";
+      if (detailDesc)
+        detailDesc.textContent =
+          (lang === "vi" ? btn.dataset.detailsVi : btn.dataset.detailsEn) ?? "";
+      if (detailExp)
+        detailExp.textContent =
+          (lang === "vi" ? btn.dataset.expVi : btn.dataset.expEn) ?? "";
+      if (detailProj)
+        detailProj.textContent =
+          (lang === "vi" ? btn.dataset.projVi : btn.dataset.projEn) ?? "";
+    }
+
+    skillButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        skillButtons.forEach((b) => {
+          b.classList.remove(
+            "bg-[var(--bg-subtle)]",
+            "text-[var(--accent)]",
+            "font-semibold",
+          );
+          b.classList.add("text-[var(--text-primary)]");
+        });
+        btn.classList.add(
+          "bg-[var(--bg-subtle)]",
+          "text-[var(--accent)]",
+          "font-semibold",
+        );
+        btn.classList.remove("text-[var(--text-primary)]");
+        activeSkillBtn = btn;
+        renderSkillPanel(btn);
+      });
+    });
+
+    window.addEventListener("site:langchange", () => {
+      renderSkillPanel(activeSkillBtn);
+    });
+
+    // Project category filtering
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>(
+      "[data-project-filter]",
+    );
+    const projectCards = document.querySelectorAll<HTMLElement>(
+      "[data-project-card]",
+    );
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.projectFilter ?? "all";
+
+        filterButtons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute("aria-pressed", String(isCurrent));
+          b.classList.toggle("bg-[var(--accent)]", isCurrent);
+          b.classList.toggle("border-[var(--accent)]", isCurrent);
+          b.classList.toggle("text-[var(--accent-ink)]", isCurrent);
+          b.classList.toggle("font-semibold", isCurrent);
+
+          b.classList.toggle("bg-[var(--bg-surface)]", !isCurrent);
+          b.classList.toggle("border-[var(--border-hairline)]", !isCurrent);
+          b.classList.toggle("text-[var(--text-secondary)]", !isCurrent);
+        });
+
+        projectCards.forEach((card) => {
+          const matches = selected === "all" || card.dataset.group === selected;
+          card.classList.toggle("hidden", !matches);
+        });
+      });
+    });
+
+    // Download CV notice
+    document
+      .getElementById("download-cv-btn")
+      ?.addEventListener("click", () => {
+        if (SITE_CONFIG.cvUrl) {
+          window.open(SITE_CONFIG.cvUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+        const msg =
+          getLang() === "vi"
+            ? "CV đang được cập nhật bản mới nhất — bạn có thể liên hệ trực tiếp qua email bên dưới nhé!"
+            : "CV is being updated — feel free to connect via email below!";
+        showToast(msg);
+      });
+
+    // Copy buttons
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-copy-value]")
+      .forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const value = btn.dataset.copyValue ?? "";
+          if (!value) return;
+          try {
+            await navigator.clipboard.writeText(value);
+            const msg =
+              getLang() === "vi"
+                ? (btn.dataset.copyMsgVi ?? "Đã sao chép.")
+                : (btn.dataset.copyMsgEn ?? "Copied to clipboard.");
+            showToast(msg, "success");
+          } catch {
+            showToast(value);
+          }
+        });
+      });
+
+    // Coming soon OS builds
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-soon-os]")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const os = btn.dataset.soonOs ?? "Desktop";
+          const msg =
+            getLang() === "vi"
+              ? `Phiên bản cho ${os} đang được hoàn thiện — hiện bạn có thể tải bản Linux!`
+              : `${os} build is in development — Linux release is available now!`;
+          showToast(msg);
+        });
+      });
+
+    // Quick message form (mailto composer)
+    document
+      .getElementById("quick-message-form")
+      ?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget as HTMLFormElement;
+        const data = new FormData(form);
+        const senderName = String(data.get("senderName") ?? "").trim();
+        const subject = String(data.get("subject") ?? "").trim();
+        const message = String(data.get("message") ?? "").trim();
+
+        if (!senderName || !message) {
+          showToast(
+            getLang() === "vi"
+              ? "Vui lòng nhập tên và nội dung tin nhắn trước."
+              : "Please enter your name and message first.",
+            "warning",
+          );
+          return;
+        }
+
+        const mailSubject = encodeURIComponent(
+          subject
+            ? `[Portfolio] ${subject}`
+            : `[Portfolio] Message from ${senderName}`,
+        );
+        const mailBody = encodeURIComponent(
+          `Hi Nhân,\n\n${message}\n\n— ${senderName}`,
+        );
+        window.location.href = `mailto:${SITE_CONFIG.email}?subject=${mailSubject}&body=${mailBody}`;
+
+        showToast(
+          getLang() === "vi"
+            ? "Đang mở ứng dụng Email với nội dung đã điền sẵn!"
+            : "Opening your mail client with pre-filled message!",
+          "success",
+        );
+      });
+  </script>
+</BaseLayout>

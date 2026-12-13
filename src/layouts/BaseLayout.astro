@@ -1,0 +1,212 @@
+---
+import '@/styles/global.css';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import Toast from '@/components/Toast.astro';
+import { SITE_CONFIG } from '@/lib/config';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  activeNav?: 'home' | 'projects';
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  ogImage = SITE_CONFIG.portrait.src,
+  ogType = 'website',
+  activeNav = 'home',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.siteUrl).toString();
+const fullOgImage = new URL(ogImage, SITE_CONFIG.siteUrl).toString();
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${SITE_CONFIG.siteUrl}/#person`,
+      name: SITE_CONFIG.asciiName,
+      alternateName: SITE_CONFIG.handle,
+      description: 'Computer Engineering graduate, Game Developer, Software Engineer, and UI/UX Designer from Vietnam.',
+      url: `${SITE_CONFIG.siteUrl}/`,
+      image: new URL(SITE_CONFIG.portrait.src, SITE_CONFIG.siteUrl).toString(),
+      sameAs: [
+        'https://github.com/imnotnahn',
+        'https://www.linkedin.com/in/imnotnhan/',
+        'https://www.facebook.com/Thanh.Nhan.428204',
+        'https://www.instagram.com/nowim.nhan/',
+        'https://imnahn.io.vn/',
+      ],
+      jobTitle: 'Game Developer & Software Engineer',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Tripod Technology Corporation',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'University of Information Technology (VNU-HCMC)',
+        sameAs: 'https://www.uit.edu.vn/',
+      },
+      email: SITE_CONFIG.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Bien Hoa',
+        addressRegion: 'Dong Nai',
+        addressCountry: 'VN',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_CONFIG.siteUrl}/#website`,
+      name: 'Nhân. — Chu Thành Nhân Portfolio',
+      url: `${SITE_CONFIG.siteUrl}/`,
+      inLanguage: ['en', 'vi'],
+      publisher: {
+        '@id': `${SITE_CONFIG.siteUrl}/#person`,
+      },
+    },
+  ],
+};
+
+const structuredData = jsonLd ?? defaultJsonLd;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Anti-FOUC theme & language script -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+          var lang = localStorage.getItem('imnahn_lang');
+          if (lang === 'vi' || lang === 'en') {
+            document.documentElement.setAttribute('lang', lang);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_CONFIG.fullName} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#141311" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:site_name" content="Nhân. Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="vi_VN" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" type="image/x-icon" href="/img/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Google Fonts (Vietnamese supported) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-primary"
+      data-i18n-en="Skip to main content"
+      data-i18n-vi="Chuyển đến nội dung chính"
+    >
+      Skip to main content
+    </a>
+
+    <Navbar activeNav={activeNav} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <Toast />
+
+    <script>
+      import { initLanguageSwitcher } from '@/lib/i18n';
+
+      function syncThemeButton() {
+        const btn = document.getElementById('theme-toggle');
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', current === 'light' ? '#f8f5ef' : '#141311');
+        }
+        if (!btn) return;
+        btn.textContent = current === 'dark' ? 'Light' : 'Dark';
+        btn.setAttribute('aria-label', current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+
+      syncThemeButton();
+
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // Ignore storage errors
+        }
+        syncThemeButton();
+      });
+
+      const mobileBtn = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+      mobileBtn?.addEventListener('click', () => {
+        if (!mobileDrawer) return;
+        const isHidden = mobileDrawer.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer?.classList.add('hidden');
+          mobileBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      initLanguageSwitcher();
+    </script>
+  </body>
+</html>

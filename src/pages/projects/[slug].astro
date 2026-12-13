@@ -1,0 +1,424 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import { SITE_CONFIG } from '@/lib/config';
+import { PROJECTS_DATA, type ProjectItem } from '@/lib/portfolio';
+
+export function getStaticPaths() {
+  return PROJECTS_DATA.map((project, index) => {
+    const prevProject = PROJECTS_DATA[(index - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length];
+    const nextProject = PROJECTS_DATA[(index + 1) % PROJECTS_DATA.length];
+
+    return {
+      params: { slug: project.slug },
+      props: { project, prevProject, nextProject },
+    };
+  });
+}
+
+interface Props {
+  project: ProjectItem;
+  prevProject: ProjectItem;
+  nextProject: ProjectItem;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const canonicalPath = `/projects/${project.slug}/`;
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.siteUrl).toString();
+const fullImageUrl = new URL(project.thumbnail.src, SITE_CONFIG.siteUrl).toString();
+
+const projectJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CreativeWork',
+      name: project.en.title,
+      description: project.en.summary,
+      genre: project.en.category,
+      dateCreated: project.en.completionDate,
+      url: canonicalUrl,
+      image: fullImageUrl,
+      keywords: project.technologies.join(', '),
+      author: {
+        '@type': 'Person',
+        name: SITE_CONFIG.asciiName,
+        alternateName: SITE_CONFIG.handle,
+        url: `${SITE_CONFIG.siteUrl}/`,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Portfolio',
+          item: `${SITE_CONFIG.siteUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: project.en.title,
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ],
+};
+
+const galleryPayload = project.images.map((img) => ({
+  src: img.src,
+  caption: img.caption,
+}));
+---
+
+<BaseLayout
+  title={`${project.en.title} — Nhân.`}
+  description={project.en.summary}
+  canonicalPath={canonicalPath}
+  ogImage={project.thumbnail.src}
+  ogType="article"
+  activeNav="projects"
+  jsonLd={projectJsonLd}
+>
+  <article class="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-14 pt-10 sm:pt-14 pb-8 space-y-12">
+    <!-- Back link -->
+    <div>
+      <a
+        href="/#projects"
+        class="inline-flex items-center gap-2 font-mono-meta text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+        data-i18n-en="← Back to Projects"
+        data-i18n-vi="← Quay lại Dự án"
+      >
+        ← Back to Projects
+      </a>
+    </div>
+
+    <!-- Header -->
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-3 font-mono-meta text-xs text-[var(--text-muted)]">
+        <span data-i18n-en={project.en.category} data-i18n-vi={project.vi.category}>
+          {project.en.category}
+        </span>
+        <span aria-hidden="true">·</span>
+        <span data-i18n-en={project.en.completionDate} data-i18n-vi={project.vi.completionDate}>
+          {project.en.completionDate}
+        </span>
+      </div>
+
+      <h1
+        class="font-editorial text-3xl sm:text-4xl font-bold leading-tight"
+        data-i18n-en={project.en.title}
+        data-i18n-vi={project.vi.title}
+      >
+        {project.en.title}
+      </h1>
+
+      <p
+        class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed"
+        data-i18n-en={project.en.summary}
+        data-i18n-vi={project.vi.summary}
+      >
+        {project.en.summary}
+      </p>
+
+      <div class="pt-4 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        <div>
+          <p
+            class="font-mono-meta text-xs text-[var(--text-muted)]"
+            data-i18n-en="Client / Scope"
+            data-i18n-vi="Đơn vị / Phạm vi"
+          >
+            Client / Scope
+          </p>
+          <p
+            class="text-[var(--text-primary)] font-medium mt-0.5"
+            data-i18n-en={project.en.client}
+            data-i18n-vi={project.vi.client}
+          >
+            {project.en.client}
+          </p>
+        </div>
+        <div>
+          <p
+            class="font-mono-meta text-xs text-[var(--text-muted)]"
+            data-i18n-en="Timeline"
+            data-i18n-vi="Thời gian"
+          >
+            Timeline
+          </p>
+          <p
+            class="text-[var(--text-primary)] font-medium mt-0.5"
+            data-i18n-en={project.en.completionDate}
+            data-i18n-vi={project.vi.completionDate}
+          >
+            {project.en.completionDate}
+          </p>
+        </div>
+        <div class="sm:text-right flex sm:justify-end items-end">
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary text-xs"
+            data-i18n-en="Open Project / Repo ↗"
+            data-i18n-vi="Mở Dự Án / Mã Nguồn ↗"
+          >
+            Open Project / Repo ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Image -->
+    <figure class="space-y-2.5">
+      <button
+        type="button"
+        data-lightbox-index="0"
+        class="block w-full text-left cursor-pointer group overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+        aria-label={project.images[0]?.caption.en ?? project.en.title}
+      >
+        <img
+          src={project.thumbnail.src}
+          alt={project.images[0]?.caption.en ?? project.en.title}
+          width={project.thumbnail.width}
+          height={project.thumbnail.height}
+          loading="eager"
+          decoding="async"
+          class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+        />
+      </button>
+      {
+        project.images[0] && (
+          <figcaption
+            class="font-mono-meta text-xs text-[var(--text-muted)]"
+            data-i18n-en={project.images[0].caption.en}
+            data-i18n-vi={project.images[0].caption.vi}
+          >
+            {project.images[0].caption.en}
+          </figcaption>
+        )
+      }
+    </figure>
+
+    <!-- Overview & Architecture -->
+    <section class="prose-editorial pt-8 border-t border-[var(--border-hairline)]">
+      <h2
+        class="font-editorial text-2xl sm:text-3xl font-bold mt-0"
+        data-i18n-en="Overview & Architecture"
+        data-i18n-vi="Tổng Quan & Kiến Trúc"
+      >
+        Overview & Architecture
+      </h2>
+
+      {
+        project.en.paragraphs.map((paragraph, idx) => (
+          <p data-i18n-en={paragraph} data-i18n-vi={project.vi.paragraphs[idx] ?? paragraph}>
+            {paragraph}
+          </p>
+        ))
+      }
+
+      <h3
+        class="font-editorial text-xl font-bold"
+        data-i18n-en="Key Highlights"
+        data-i18n-vi="Điểm Nổi Bật"
+      >
+        Key Highlights
+      </h3>
+
+      <ul>
+        {
+          project.en.highlights.map((item, idx) => (
+            <li data-i18n-en={item} data-i18n-vi={project.vi.highlights[idx] ?? item}>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Technologies -->
+    <section class="pt-8 border-t border-[var(--border-hairline)] space-y-4">
+      <h2
+        class="font-editorial text-xl font-bold"
+        data-i18n-en="Technologies Used"
+        data-i18n-vi="Công Nghệ Sử Dụng"
+      >
+        Technologies Used
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        {project.technologies.map((tech) => <span class="tag-chip">{tech}</span>)}
+      </div>
+    </section>
+
+    <!-- Optional Video Embed Facade -->
+    {
+      project.videoEmbed && (
+        <section class="pt-8 border-t border-[var(--border-hairline)] space-y-4">
+          <h2
+            class="font-editorial text-xl font-bold"
+            data-i18n-en="Competition Footage"
+            data-i18n-vi="Video Trận Đấu Thực Tế"
+          >
+            Competition Footage
+          </h2>
+          <div
+            id="project-video-facade"
+            data-embed-url={project.videoEmbed}
+            data-embed-title={project.en.title}
+            class="relative aspect-video overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-center"
+          >
+            <img
+              src={project.thumbnail.src}
+              alt={project.en.title}
+              width={project.thumbnail.width}
+              height={project.thumbnail.height}
+              class="absolute inset-0 w-full h-full object-cover opacity-40"
+            />
+            <button
+              type="button"
+              id="project-video-play"
+              class="relative z-10 btn-primary"
+              data-i18n-en="Load YouTube Footage (Starts at 45:50)"
+              data-i18n-vi="Phát Video YouTube (Bắt đầu từ 45:50)"
+            >
+              Load YouTube Footage (Starts at 45:50)
+            </button>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Visual Gallery -->
+    <section class="pt-8 border-t border-[var(--border-hairline)] space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2
+          class="font-editorial text-xl font-bold"
+          data-i18n-en="Visual Gallery"
+          data-i18n-vi="Thư Viện Hình Ảnh"
+        >
+          Visual Gallery
+        </h2>
+        <p
+          class="font-mono-meta text-xs text-[var(--text-muted)]"
+          data-i18n-en="Click any image to view fullscreen"
+          data-i18n-vi="Nhấp vào ảnh để xem toàn màn hình"
+        >
+          Click any image to view fullscreen
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {
+          project.images.map((img, idx) => (
+            <figure class="space-y-2">
+              <button
+                type="button"
+                data-lightbox-index={String(idx)}
+                class="block w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] cursor-pointer group"
+                aria-label={img.caption.en}
+              >
+                <img
+                  src={img.src}
+                  alt={img.caption.en}
+                  width={img.width}
+                  height={img.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full aspect-[16/10] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <figcaption
+                class="font-mono-meta text-xs text-[var(--text-muted)]"
+                data-i18n-en={img.caption.en}
+                data-i18n-vi={img.caption.vi}
+              >
+                {img.caption.en}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Previous / Next Navigation -->
+    <nav
+      aria-label="Project sequence navigation"
+      class="pt-8 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-4"
+    >
+      <a href={`/projects/${prevProject.slug}/`} class="surface-panel hover:border-[var(--border-strong)] space-y-1">
+        <span
+          class="block font-mono-meta text-xs text-[var(--text-muted)]"
+          data-i18n-en="← Previous Project"
+          data-i18n-vi="← Dự án trước"
+        >
+          ← Previous Project
+        </span>
+        <span
+          class="block font-editorial text-lg font-bold text-[var(--text-primary)]"
+          data-i18n-en={prevProject.en.title}
+          data-i18n-vi={prevProject.vi.title}
+        >
+          {prevProject.en.title}
+        </span>
+      </a>
+
+      <a
+        href={`/projects/${nextProject.slug}/`}
+        class="surface-panel hover:border-[var(--border-strong)] space-y-1 sm:text-right"
+      >
+        <span
+          class="block font-mono-meta text-xs text-[var(--text-muted)]"
+          data-i18n-en="Next Project →"
+          data-i18n-vi="Dự án tiếp theo →"
+        >
+          Next Project →
+        </span>
+        <span
+          class="block font-editorial text-lg font-bold text-[var(--text-primary)]"
+          data-i18n-en={nextProject.en.title}
+          data-i18n-vi={nextProject.vi.title}
+        >
+          {nextProject.en.title}
+        </span>
+      </a>
+    </nav>
+  </article>
+
+  <Lightbox />
+
+  <script id="gallery-data" type="application/json" set:html={JSON.stringify(galleryPayload)} />
+
+  <script>
+    import { initLightbox, type LightboxItem } from '@/lib/lightbox';
+
+    const dataEl = document.getElementById('gallery-data');
+    if (dataEl?.textContent) {
+      try {
+        const items = JSON.parse(dataEl.textContent) as LightboxItem[];
+        initLightbox(items);
+      } catch {
+        // Ignore parse error
+      }
+    }
+
+    const facade = document.getElementById('project-video-facade');
+    const playBtn = document.getElementById('project-video-play');
+    if (facade && playBtn) {
+      playBtn.addEventListener('click', () => {
+        const embedUrl = facade.dataset.embedUrl;
+        const embedTitle = facade.dataset.embedTitle ?? 'Project Video';
+        if (!embedUrl) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = embedUrl;
+        iframe.title = embedTitle;
+        iframe.className = 'w-full h-full border-0';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        facade.innerHTML = '';
+        facade.appendChild(iframe);
+      });
+    }
+  </script>
+</BaseLayout>

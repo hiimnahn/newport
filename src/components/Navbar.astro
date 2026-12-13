@@ -1,0 +1,145 @@
+---
+import { SITE_CONFIG } from "@/lib/config";
+
+interface Props {
+  activeNav?: "home" | "projects";
+}
+
+const { activeNav = "home" } = Astro.props;
+
+const navLinks = [
+  { href: "/#about", en: "About", vi: "Giới thiệu", active: false },
+  { href: "/#skills", en: "Skills", vi: "Kỹ năng", active: false },
+  {
+    href: "/#projects",
+    en: "Projects",
+    vi: "Dự án",
+    active: activeNav === "projects",
+  },
+  { href: "/#journey", en: "Journey", vi: "Hành trình", active: false },
+  { href: "/#contact", en: "Contact", vi: "Liên hệ", active: false },
+];
+---
+
+<header class="sticky top-0 z-40 h-16 bg-[var(--bg-base)] border-b border-[var(--border-hairline)]">
+  <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5">
+      <a
+        href="/"
+        class="font-editorial font-bold text-lg tracking-[-0.015em] text-[var(--text-primary)] hover:text-[var(--text-primary)]"
+        aria-label="Nhân. Portfolio Home"
+      >
+        Nhân<span class="text-[var(--accent)]">.</span>
+      </a>
+      <span class="text-[var(--border-strong)] select-none" aria-hidden="true">
+        /
+      </span>
+      <a
+        href="/"
+        class="font-mono-meta text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+      >
+        imnahn.is-a.dev
+      </a>
+    </div>
+
+    <div class="flex items-center gap-4 sm:gap-5">
+      <nav
+        aria-label="Main navigation"
+        class="hidden md:flex items-center gap-5 lg:gap-7"
+      >
+        {navLinks.map((item) => (
+          <a
+            href={item.href}
+            data-i18n-en={item.en}
+            data-i18n-vi={item.vi}
+            class:list={[
+              "text-sm",
+              item.active
+                ? "text-[var(--accent)] font-semibold"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+            ]}
+          >
+            {item.en}
+          </a>
+        ))}
+        <a
+          href={`${SITE_CONFIG.mainSiteUrl}/blog/`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+        >
+          Blog ↗
+        </a>
+      </nav>
+
+      <div
+        class="hidden md:block h-4 w-px bg-[var(--border-hairline)]"
+        aria-hidden="true"
+      ></div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-lang-toggle
+          class="px-2.5 py-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)] font-mono-meta text-xs text-[var(--text-primary)] cursor-pointer"
+          aria-label="Switch language to Vietnamese"
+        >
+          VI
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="px-3 py-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)] font-mono-meta text-xs text-[var(--text-primary)] cursor-pointer"
+          aria-label="Toggle color theme"
+        >
+          Light
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="md:hidden px-2.5 py-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] font-mono-meta text-xs text-[var(--text-primary)] cursor-pointer"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Mobile navigation"
+    class="hidden md:hidden bg-[var(--bg-base)] border-b border-[var(--border-hairline)] px-6 py-4"
+  >
+    <div class="flex flex-col gap-3">
+      {navLinks.map((item) => (
+        <a
+          href={item.href}
+          data-mobile-nav-link
+          data-i18n-en={item.en}
+          data-i18n-vi={item.vi}
+          class:list={[
+            "text-sm py-1",
+            item.active
+              ? "text-[var(--accent)] font-semibold"
+              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+          ]}
+        >
+          {item.en}
+        </a>
+      ))}
+      <a
+        href={`${SITE_CONFIG.mainSiteUrl}/blog/`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+      >
+        Blog ↗
+      </a>
+    </div>
+  </nav>
+</header>
