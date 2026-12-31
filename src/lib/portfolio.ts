@@ -499,26 +499,17 @@ export const PROJECTS_DATA: ProjectItem[] = [
         width: 1906,
         height: 955,
         caption: {
-          en: 'Filterable creative showcase & smooth transitions',
-          vi: 'Khu vực trưng bày dự án có bộ lọc và chuyển cảnh mượt mà',
+          en: 'Experience site',
+          vi: 'Khu vực kinh nghiệm làm việc',
         },
       },
       {
-        src: '/img/project3/project3-2.jpg',
+        src: '/img/project3/project3-2.png',
         width: 1280,
         height: 641,
         caption: {
-          en: 'Bilingual technical blog powered by Supabase',
-          vi: 'Hệ thống Blog đa ngôn ngữ tải dữ liệu động từ Supabase',
-        },
-      },
-      {
-        src: '/img/project3/project3-3.png',
-        width: 1906,
-        height: 955,
-        caption: {
-          en: 'Responsive reading experience across mobile & desktop',
-          vi: 'Trải nghiệm đọc tối ưu trên mọi kích thước màn hình',
+          en: 'Blog site',
+          vi: 'Khu vực trưng bày ảnh và viết blog',
         },
       },
     ],
@@ -635,6 +626,70 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Tích hợp Google Gemini API: Trò chuyện, hỏi đáp và hỗ trợ thông minh theo ngữ cảnh',
         'Hỗ trợ Học Ngoại Ngữ: Đăng ký lộ trình và luyện tập từ vựng cá nhân hóa',
         'Quản trị Kênh Thoại: Tự động hóa điều khiển phòng voice và cấu hình âm thanh linh hoạt',
+      ],
+    },
+  },
+  {
+    id: 6,
+    slug: 'lalearn',
+    filterGroup: 'app',
+    technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'SQLite', 'Android'],
+    thumbnail: { src: '/img/project6/project6.png', width: 0, height: 0 },
+    images: [
+      {
+        src: '/img/project6/project6.png',
+        width: 0,
+        height: 0,
+        caption: {
+          en: 'Daily study dashboard & HSK 3.0 progress overview',
+          vi: 'Màn hình học mỗi ngày & theo dõi tiến độ HSK 3.0',
+        },
+      },
+      {
+        src: '/img/project6/project6-1.png',
+        width: 0,
+        height: 0,
+        caption: {
+          en: 'Bilingual dictionary & interactive Hanzi stroke practice',
+          vi: 'Từ điển song ngữ Việt – Anh & luyện viết thứ tự nét chữ Hán',
+        },
+      },
+    ],
+    link: 'https://github.com/imnotnahn/LaLearn',
+    en: {
+      title: 'LaLearn',
+      category: 'Mobile Application',
+      client: 'Personal Open-Source Project',
+      completionDate: 'December 2026',
+      summary:
+        'An offline Android app for learning 10,000+ HSK 3.0 Chinese words with bilingual Vietnamese–English meanings, interactive practice modes, and Hanzi stroke writing.',
+      paragraphs: [
+        'LaLearn is built for Vietnamese learners studying Chinese from beginner to advanced levels (HSK 1–9), focusing on a distraction-free, 100% offline experience that works anywhere without an internet connection.',
+        'Instead of overwhelming learners with raw dictionary dumps, the app separates concise everyday meanings for fast recall during quizzes from complete bilingual entries and stroke-order guidance inside the vocabulary library.',
+      ],
+      highlights: [
+        'Full HSK 3.0 vocabulary (10,000+ words) with refined Vietnamese & English meanings',
+        '7 interactive study modes: flashcards, multiple choice, typing, listening, tone drill, and matching',
+        'Step-by-step Hanzi stroke animation, interactive writing pad, and offline pronunciation',
+        'Daily streaks, mistake notebook, home screen widget, JSON backup, and seamless OTA updates',
+      ],
+    },
+    vi: {
+      title: 'LaLearn',
+      category: 'Ứng dụng Di động',
+      client: 'Dự án Mã nguồn mở Cá nhân',
+      completionDate: 'Tháng 12/2026',
+      summary:
+        'Ứng dụng Android học hơn 10.000 từ vựng tiếng Trung HSK 3.0 hoàn toàn offline với nghĩa song ngữ Việt – Anh, nhiều chế độ luyện tập và tập viết nét chữ Hán.',
+      paragraphs: [
+        'LaLearn được xây dựng dành riêng cho người Việt học tiếng Trung từ cơ bản đến nâng cao (HSK 1–9), hướng tới trải nghiệm học tập gọn gàng, tập trung và hoạt động 100% ngoại tuyến ở mọi nơi.',
+        'Thay vì hiển thị nghĩa dài dòng khó nhớ, ứng dụng tách rõ nghĩa thông dụng ngắn gọn khi ôn luyện trắc nghiệm và nghĩa chi tiết song ngữ kèm thứ tự nét viết trong thư viện tra cứu.',
+      ],
+      highlights: [
+        'Trọn bộ hơn 10.000 từ vựng HSK 3.0 song ngữ Việt – Anh được chuẩn hóa sát nghĩa',
+        '7 chế độ luyện tập: lật thẻ, trắc nghiệm, gõ Pinyin/chữ Hán, luyện nghe, thanh điệu và ghép cặp',
+        'Mô phỏng thứ tự nét viết, bảng tập viết trực tiếp trên màn hình và phát âm ngoại tuyến',
+        'Theo dõi chuỗi ngày học, sổ lỗi sai, widget màn hình chính, sao lưu JSON và tự cập nhật OTA',
       ],
     },
   },
